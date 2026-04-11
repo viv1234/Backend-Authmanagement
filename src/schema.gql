@@ -18,6 +18,7 @@ type Mutation {
 }
 
 type Query {
+  findAllUsers: [User!]!
   me: User!
 }
 

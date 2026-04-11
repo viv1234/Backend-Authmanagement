@@ -49,7 +49,25 @@
       "Bash(npm list:*)",
       "Bash(node generate_resume.js)",
       "Read(//c/projects/frontend-auth/**)",
-      "Bash(npm uninstall:*)"
+      "Bash(npm uninstall:*)",
+      "Bash(python -c \":*)",
+      "Bash(where py:*)",
+      "Bash(ls /c/Python*)",
+      "Bash(py --version)",
+      "Bash(/c/Users/Neosoft/AppData/Local/Programs/Python/Python3*/python.exe)",
+      "Bash(--version)",
+      "Bash(SKILL_BASE=\"C:/Users/Neosoft/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/0249b572-275e-4c88-a92c-68f8f2a0ebc7/62e69748-18db-4f3d-8462-9be2323989bd/skills\")",
+      "Read(//c/projects/backend-auth/$SKILL_BASE/docx/scripts/**)",
+      "Bash(node -e \"const d=require\\(''''fs''''\\).readFileSync\\(''''/dev/stdin'''',''''utf8''''\\); const p=JSON.parse\\(d\\); console.log\\(JSON.stringify\\(p.exports||p.main,null,2\\)\\)\")",
+      "Bash(node --input-type=commonjs:*)",
+      "Bash(node /c/Users/Neosoft/AppData/Local/Temp/extract_resume.js)",
+      "Bash(node extract_resume2.mjs)",
+      "Bash(node extract_resume3.mjs)",
+      "Bash(node extract_resume4.mjs)",
+      "Bash(node build_resume.js)",
+      "Bash(node -e \"const {Document,Packer,Paragraph,TextRun}=require\\(''''docx''''\\);console.log\\(''''docx ok''''\\)\")",
+      "Bash(node create_js_guide.js)",
+      "Bash(python \"C:\\\\Users\\\\Neosoft\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\0249b572-275e-4c88-a92c-68f8f2a0ebc7\\\\62e69748-18db-4f3d-8462-9be2323989bd\\\\skills\\\\docx\\\\scripts\\\\office\\\\validate.py\" \"C:/projects/backend-auth/JavaScript_Interview_Guide.docx\")"
     ]
   }
 }

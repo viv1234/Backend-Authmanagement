@@ -1,15 +1,16 @@
 import { Resolver, Mutation, Query, Args, Context } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from './auth.service';
+import { GqlAuthGuard } from './gql-auth.guard';
 import { AuthResponse } from './models/auth-response.model';
 import { User } from './models/user.model';
 import { RegisterInput } from './dto/register.input';
 import { LoginInput } from './dto/login.input';
+import { UsersService } from '../users/users.service';
 
 @Resolver()
 export class AuthResolver {
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private usersService: UsersService) {}
 
   // Mutation: register a new user
   @Mutation(() => User)
@@ -24,9 +25,16 @@ export class AuthResolver {
   }
 
   // Query: get currently authenticated user (requires Bearer token)
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(GqlAuthGuard)
   @Query(() => User)
   me(@Context() context: any) {
     return context.req.user;
+  }
+
+  // Query: get all users (requires Bearer token)
+  @UseGuards(GqlAuthGuard)
+  @Query(() => [User])
+  findAllUsers() {
+    return this.usersService.findAllUsers();
   }
 }
