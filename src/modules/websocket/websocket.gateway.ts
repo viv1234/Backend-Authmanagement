@@ -13,6 +13,7 @@ export class WebsocketGateway {
 
   @WebSocketServer()
   server!: Server;
+  private connectedUsers = new Map<string, string>();
 
   constructor(private readonly messagesService: MessagesService) {}
 
@@ -21,6 +22,13 @@ export class WebsocketGateway {
   }
 
   handleDisconnect(client: Socket) {
+    const userId = this.connectedUsers.get(client.id);
+
+    if (userId) {
+      this.connectedUsers.delete(client.id);  // Map se hata do
+      // Sabko batao yeh user offline gaya
+      this.server.emit('user-offline', { userId });
+    }
     console.log('Client disconnected:', client.id);
   }
 
@@ -63,5 +71,47 @@ export class WebsocketGateway {
       time: new Date(),
       room: payload.room
     });
+  }
+
+  @SubscribeMessage('typing')
+  handleTyping(
+    @MessageBody() payload: { room: string; userName: string },
+    @ConnectedSocket() client: Socket
+  ) {
+    // Sirf doosre user ko batao — khud ko nahi
+    client.broadcast.to(payload.room).emit('typing', {
+      userName: payload.userName,
+      room: payload.room
+    });
+  }
+
+  @SubscribeMessage('stop-typing')
+  handleStopTyping(
+    @MessageBody() payload: { room: string },
+    @ConnectedSocket() client: Socket
+  ) {
+    // Sirf doosre user ko batao
+    client.broadcast.to(payload.room).emit('stop-typing', {
+      room: payload.room
+    });
+  }
+
+  @SubscribeMessage('register')
+  handleRegister(
+    @MessageBody() payload: {userId:string},
+    @ConnectedSocket() client: Socket
+  ){
+    // undefined ya invalid userId reject karo
+    if (!payload.userId || payload.userId === 'undefined') return;
+
+    this.connectedUsers.set(client.id, payload.userId);
+    client.broadcast.emit('user-online', { userId: payload.userId });
+
+    // undefined filter karo + duplicate hata do (Set use karo)
+    const onlineIds = [...new Set(
+      Array.from(this.connectedUsers.values())
+        .filter(id => id && id !== 'undefined')
+    )];
+    client.emit('online-users', { userIds: onlineIds });
   }
 }
